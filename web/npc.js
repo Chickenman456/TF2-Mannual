@@ -76,6 +76,9 @@
     {id: 'seagull_premuda', card: 'npc_seagull_premuda.webp', name: 'Premuda Seagull', group: 'Summer', level: 'Map Character', mdl: 'models/premuda/seagull.mdl', pak: 'cp_premuda.bsp', idle: 'flight_straight', noshadow: 1, fam: [['Default', 0], ['Skin 1', 1]], skin: 0},
     // Bread Space's Big Mama (Specimen 79): asleep in the borehole (sleep), roused when the cart reaches the Gate (intro), snapping (bite)
     {id: 'big_mama', open: 'breadspace/breadboss_wakeup.wav', voice: {seq: 'intro', snd: 'breadspace/breadboss_wakeup.wav'}, fire: ['bite'], fireSnd: 'breadspace/breadboss_bite1.wav', card: 'npc_big_mama.webp', name: 'Big Mama', group: 'Smissmas', level: 'Map Character', mdl: 'models/props_breadspace/bread_mama.mdl', pak: 'pl_breadspace.bsp', idle: 'idle', rot: [0, 0, 180]},
+    // SnowVille's Pyro deer (as its changelog calls it): a grey robot Pyro with antlers in front of the sleigh, deer_pyro.mdl packed in
+    // pd_snowville_event with its own few sequences (a loser's stand and run, a stun)
+    {id: 'deer_pyro', card: 'npc_deer_pyro.webp', name: 'Pyro Deer', group: 'Smissmas', level: 'Map Character', mdl: 'models/bots/pyro/deer_pyro.mdl', pak: 'pd_snowville_event.bsp', idle: 'Stand_LOSER', run: 'Run_LOSER'},
     // Farmageddon's scarecrows: reskinned skeletons, models/bots/farmageddon/scarecrow.mdl packed in pd_farmageddon
     {id: 'scarecrow', fire: ['MELEE_swing', 'MELEE_swing2', 'MELEE_swing3', 'MELEE_swing4', 'MELEE_swing5'], card: 'npc_scarecrow.webp', name: 'Scarecrow', group: 'Halloween', level: 'Halloween Enemy', mdl: 'models/bots/farmageddon/scarecrow.mdl', pak: 'pd_farmageddon.bsp', idle: 'stand_melee', keep: SKEL},
     // the ghost of Zepheniah Mann (props_halloween/ghost.mdl, and ghost_no_hat.mdl without the Ghastly Gibus)
@@ -128,7 +131,7 @@
     monoculus: W + 'MONOCULUS', monoculus_spell: W + 'MONOCULUS', merasmus: W + 'Merasmus', skeleton: W + 'Skeletons', skeleton_king: W + 'Skeletons',
     skeleton_mobster: W + 'Spineyard', salmann: W + 'Slime', scarecrow: W + 'Farmageddon', ghost: W + 'Ghost', ghost_healing: W + 'Graveyard', dutchman: W + 'Community_announcers#Cursed_Cove', krampus: W + 'Krampus#Krampus', saxton: W + 'Saxton_Hale',
     santa_hale: W + 'Saxton_Hale', hell_hale: W + 'Saxton_Hale', toastmaster: W + 'Sinthetic#Toastmaster', seal: W + 'Selbyen', rd_robot: W + 'Robot_Destruction#Robots', bombinomicon: W + 'Bombinomicon_(character)', megalodon: W + 'Aquarius', chicken: W + 'Applejack', botler: W + 'Embargo#Robots',
-    seaghoul: W + 'Slime', seagull: W + 'Sharkbay', seagull_blowout: W + 'Blowout', seagull_premuda: W + 'Premuda', dolphin: W + 'Aquarius', crocodile: W + 'Environmental_death', shark: W + 'Environmental_death', piranhas: W + 'Environmental_death', big_mama: W + 'Bread_Space#Big_Mama'};
+    seaghoul: W + 'Slime', seagull: W + 'Sharkbay', seagull_blowout: W + 'Blowout', seagull_premuda: W + 'Premuda', dolphin: W + 'Aquarius', crocodile: W + 'Environmental_death', shark: W + 'Environmental_death', piranhas: W + 'Environmental_death', big_mama: W + 'Bread_Space#Big_Mama', deer_pyro: W + 'SnowVille'};
   // each character's description: official words only, with where they're from (Valve's Meet the Team videos and update pages, the
   // maps' publicity blurbs, the game's own lines); characters with none have none
   const DESC = {
@@ -166,6 +169,7 @@
     bombinomicon: ['FOOL! Ye have gazed upon the Bombinomicon!', 'Merasmus'],
     megalodon: ['On behalf of our crew, we would like to welcome you to Sea Base Aquarius. Aquarius is located on a coral reef deep below the Caribbean, it is yours (and our) frontier of research and discovery. Your journey will take you through the beautiful waters with rich marine life, however, lurking in the depths comes many dangers.', 'Aquarius publicity blurb'],
     botler: ['I am a servant robot designed to make your life easier.', 'Robot butler, Embargo'],
+    deer_pyro: ['A festive remake of sawmill! Now with player destruction gameplay! Kill players, collect gifts and load them up for delivery.', 'SnowVille publicity blurb'],
     chicken: ['Gave a chicken a friend, because friendship is magic.', 'Applejack patch notes, February 18, 2025'],
   };
   // where each appears: the map it first appeared on (or the maps, when they came out together), then every other map, by their TF2 Wiki
@@ -198,7 +202,7 @@
     megalodon: [['pl_aquarius', 'ctf_pressure'], []], seaghoul: [['koth_slime'], []], seagull: [['koth_sharkbay'], ['koth_boardwalk']], seagull_blowout: [['koth_blowout'], []], seagull_premuda: [['cp_premuda'], []], dolphin: [['pl_aquarius', 'ctf_pressure'], []],
     // the crocodiles (the wiki's Environmental hazards): Mercenary Park's, Laughter's two in hats, and the ones a croc pit sends up
     crocodile: [['cp_mercenarypark'], ['koth_boardwalk', 'cp_darkmarsh', 'koth_slaughter_event', 'htf_marshlands', 'vsh_skirmish', 'koth_toxic', 'pl_terror_event']],
-    shark: [['koth_sharkbay'], []], piranhas: [['koth_cachoeira'], []], big_mama: [['pl_breadspace'], []], chicken: [['ctf_applejack'], []], botler: [['pl_embargo'], []],
+    shark: [['koth_sharkbay'], []], piranhas: [['koth_cachoeira'], []], big_mama: [['pl_breadspace'], []], deer_pyro: [['pd_snowville_event'], []], chicken: [['ctf_applejack'], []], botler: [['pl_embargo'], []],
   };
   NPCS.forEach(n => {
     if (n.id === 'bot_engineer') n.card = 'npc_bot_engineer.webp';   // the main menu has no Engineer Robot render
